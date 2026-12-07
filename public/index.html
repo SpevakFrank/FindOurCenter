@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical Thinking | Foundation Series</title>
+<style>
+:root {
+  --navy: #193650;
+  --gold: #b8954b;
+  --paper: #f7f6f2;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: #263442;
+  font-family: system-ui, sans-serif;
+  line-height: 1.65;
+}
+header {
+  background: var(--navy);
+  color: white;
+  padding: 24px 20px;
+  text-align: center;
+  border-bottom: 4px solid var(--gold);
+}
+header h1 {
+  font-size: 24px;
+  margin: 0;
+}
+header p {
+  margin: 5px 0 0;
+  color: #e8d7ad;
+}
+main {
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+}
+h2, h3 { color: var(--navy); }
+h2 { line-height: 1.3; }
+small { color: #596674; }
+.scenario, .feedback {
+  background: #f1f4f7;
+  border-left: 4px solid var(--gold);
+  padding: 18px;
+  margin: 20px 0;
+}
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid #cbd3db;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.choice:hover { background: #f1f4f7; }
+input[type="radio"] {
+  margin-top: 7px;
+  accent-color: var(--navy);
+}
+button {
+  background: var(--navy);
+  color: white;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 7px;
+  font: inherit;
+  cursor: pointer;
+  margin: 10px 0;
+  width: 100%;
+}
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+button.secondary {
+  background: white;
+  color: var(--navy);
+  border: 1px solid var(--navy);
+}
+textarea {
+  width: 100%;
+  min-height: 85px;
+  border: 1px solid #b9c4ce;
+  border-radius: 6px;
+  padding: 12px;
+  font: inherit;
+  resize: vertical;
+}
+.question {
+  margin: 22px 0;
+}
+.progress {
+  height: 6px;
+  background: #e4e8ec;
+  border-radius: 6px;
+  overflow: hidden;
+}
+#progressBar {
+  background: var(--gold);
+  height: 100%;
+  width: 20%;
+  transition: width .25s;
+}
+[hidden] { display: none !important; }
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #596674;
+  padding: 20px;
+}
+details {
+  border-top: 1px solid #ddd;
+  margin-top: 25px;
+  padding-top: 15px;
+}
+summary {
+  cursor: pointer;
+  color: var(--navy);
+  font-weight: bold;
+}
+@media (max-width: 600px) {
+  main {
+    margin: 12px;
+    padding: 18px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Learning to Think Critically</h1>
+  <p>Foundation Series</p>
+</header>
+
+<main>
+  <small id="stepLabel">Exercise 01 · Step 1 of 5</small>
+  <div class="progress">
+    <div id="progressBar"></div>
+  </div>
+
+  <h2>What Do You Really Know?</h2>
+  <p>Separating what we observe from what we assume.</p>
+
+  <section id="step0">
+    <p>Most of us form opinions quickly. We see something
+    happen, assign it a meaning, and sometimes reach a
+    conclusion without realizing how much we have filled
+    in ourselves.</p>
+
+    <p>This exercise isn't a test. There are no points
+    to earn. Its purpose is to help you examine how
+    you reach a conclusion.</p>
+
+    <div class="scenario">
+      <strong>The Situation</strong>
+      <p>A business owner notices that three employees
+      have arrived late for work during the past two
+      weeks. He says to a colleague, "Nobody wants
+      to work anymore."</p>
+    </div>
+
+    <h3>Which statement comes closest to your
+    initial reaction?</h3>
+
+    <label class="choice">
+      <input type="radio" name="answer" value="0">
+      The employees probably lack a strong work ethic.
+    </label>
+
+    <label class="choice">
+      <input type="radio" name="answer" value="1">
+      The business owner may have a management problem.
+    </label>
+
+    <label class="choice">
+      <input type="radio" name="answer" value="2">
+      Three employees were late, but we don't know why.
+    </label>
+
+    <label class="choice">
+      <input type="radio" name="answer" value="3">
+      The employees may be unhappy with their jobs.
+    </label>
+
+    <button id="continueButton" disabled
+      onclick="showFeedback()">Explore My Answer</button>
+  </section>
+
+  <section id="step1" hidden>
+    <h3>Let's Examine That</h3>
+    <p><strong>Your initial response:</strong></p>
+    <p id="selectedAnswer"></p>
+    <div class="feedback" id="answerFeedback"></div>
+
+    <p>The purpose isn't to defend your first answer.
+    It's to examine the reasoning behind it.</p>
+
+    <button onclick="goTo(2)">Consider the Five Questions</button>
+    <button class="secondary" onclick="goTo(0)">Back</button>
+  </section>
+
+  <section id="step2" hidden>
+    <h3>Five Questions Worth Asking</h3>
+    <p>Take a moment to consider each question.
+    You may write your thoughts or simply reflect
+    on them privately.</p>
+
+    <div class="question">
+      <label for="q1"><strong>1. What do I actually know?</strong></label>
+      <textarea id="q1" placeholder="Your thoughts..."></textarea>
+    </div>
+
+    <div class="question">
+      <label for="q2"><strong>2. What am I assuming?</strong></label>
+      <textarea id="q2" placeholder="Your thoughts..."></textarea>
+    </div>
+
+    <div class="question">
+      <label for="q3"><strong>3. What evidence supports
+      or contradicts my conclusion?</strong></label>
+      <textarea id="q3" placeholder="Your thoughts..."></textarea>
+    </div>
+
+    <div class="question">
+      <label for="q4"><strong>4. What else could explain this?</strong></label>
+      <textarea id="q4" placeholder="Your thoughts..."></textarea>
+    </div>
+
+    <div class="question">
+      <label for="q5"><strong>5. What would cause me
+      to change my mind?</strong></label>
+      <textarea id="q5" placeholder="Your thoughts..."></textarea>
+    </div>
+
+    <button onclick="goTo(3)">Continue</button>
+    <button class="secondary" onclick="goTo(1)">Back</button>
+  </section>
+
+  <section id="step3" hidden>
+    <h3>Has Your Thinking Changed?</h3>
+
+    <p>After considering the five questions, think
+    about your initial response. Would you keep it,
+    qualify it, or change it? Why?</p>
+
+    <textarea id="reflection" aria-label="Final reflection"
+      placeholder="I initially thought... Now I think..."
+      rows="5"></textarea>
+
+    <p>Changing your mind is not a requirement.
+    Understanding your reasoning is what matters.</p>
+
+    <button onclick="goTo(4)">Complete Exercise</button>
+    <button class="secondary" onclick="goTo(2)">Back</button>
+  </section>
+
+  <section id="step4" hidden>
+    <h3>Exercise Complete</h3>
+
+    <p>You have practiced separating observations
+    from interpretations and examining the assumptions
+    behind a conclusion.</p>
+
+    <div class="feedback">
+      <strong>One thought to take with you</strong>
+      <p>A conclusion can sound reasonable without
+      being supported by the information we have.</p>
+    </div>
+
+    <h3>Put It Into Practice</h3>
+
+    <p>During the next few days, notice when you find
+    yourself assigning a motive to someone else's
+    behavior. Ask yourself, "What do I actually know?"</p>
+
+    <p>Critical thinking begins with examining our
+    own thinking, not criticizing the thinking of others.</p>
+
+    <button class="secondary" onclick="restart()">
+      Restart Exercise
+    </button>
+  </section>
+
+  <details>
+    <summary>Pocket Reference — The Five Questions</summary>
+    <ol>
+      <li>What do I actually know?</li>
+      <li>What am I assuming?</li>
+      <li>What evidence supports or contradicts
+      my conclusion?</li>
+      <li>What else could explain this?</li>
+      <li>What would cause me to change my mind?</li>
+    </ol>
+    <p>Use these questions whenever a conclusion
+    deserves further examination.</p>
+  </details>
+
+</main>
+
+<footer>
+  Spevak Associates LLC<br>
+  Building Organizations That Endure<br><br>
+  Foundation Series · Prototype 0.1<br>
+  Your reflections are not submitted or permanently
+  saved by this application.
+</footer>
+
+<script>
+const feedback = [
+  "That's a possible explanation, but the information " +
+  "doesn't establish it. We know about the lateness, " +
+  "not the employees' motivations. What other " +
+  "circumstances might explain what happened?",
+
+  "Management could be contributing to the situation. " +
+  "But notice that we may have replaced one unsupported " +
+  "explanation with another. What information about " +
+  "schedules, expectations, and the workplace would " +
+  "help us assess this possibility?",
+
+  "This conclusion stays closest to the information " +
+  "provided. It distinguishes what was observed from " +
+  "possible explanations. But recognizing what we " +
+  "don't know is only a beginning. What would you " +
+  "investigate next?",
+
+  "Dissatisfaction could explain the lateness, but so " +
+  "could transportation difficulties, family responsibilities, " +
+  "or other circumstances. How might we find out which " +
+  "explanation is supported?"
+];
+
+document.querySelectorAll('input[name="answer"]')
+  .forEach(input => {
+    input.addEventListener('change', () => {
+      document.getElementById('continueButton')
+        .disabled = false;
+    });
+  });
+
+function showFeedback() {
+  const selected = document.querySelector(
+    'input[name="answer"]:checked'
+  );
+  if (!selected) return;
+
+  document.getElementById('selectedAnswer').textContent =
+    selected.parentElement.textContent.trim();
+
+  document.getElementById('answerFeedback').textContent =
+    feedback[Number(selected.value)];
+
+  goTo(1);
+}
+
+function goTo(step) {
+  for (let i = 0; i < 5; i++) {
+    document.getElementById('step' + i).hidden = i !== step;
+  }
+
+  document.getElementById('stepLabel').textContent =
+    'Exercise 01 · Step ' + (step + 1) + ' of 5';
+
+  document.getElementById('progressBar').style.width =
+    ((step + 1) * 20) + '%';
+
+  window.scrollTo(0, 0);
+}
+
+function restart() {
+  document.querySelectorAll('textarea').forEach(
+    field => field.value = ''
+  );
+  document.querySelectorAll('input[type="radio"]').forEach(
+    field => field.checked = false
+  );
+  document.getElementById('continueButton').disabled = true;
+  goTo(0);
+}
+</script>
+
+</body>
+</html>
